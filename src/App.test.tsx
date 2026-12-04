@@ -24,7 +24,7 @@ describe("Love with MBTI primary flow", () => {
       expect(load).toHaveBeenCalledTimes(1);
 
       await act(async () => { rejectLoad(new Error("Network unavailable")); });
-      expect(screen.getByRole("alert")).toHaveTextContent("故事加载失败");
+      expect(screen.getByRole("alert")).toHaveTextContent("这段故事没加载出来");
       expect(screen.queryByRole("status")).not.toBeInTheDocument();
       expect(screen.getByRole("button", { name: "开始认识 ENTP" })).toBeEnabled();
 
@@ -48,13 +48,13 @@ describe("Love with MBTI primary flow", () => {
       fireEvent.click(screen.getByRole("button", { name: index === 9 ? "查看结局" : "继续下一题" }));
     });
 
-    expect(screen.getByText("ENTP · 完成十题")).toBeInTheDocument();
+    expect(screen.getByText("ENTP · 走完十幕")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("恋爱正式开场");
     expect(screen.getByText("热恋背有隐患")).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "吸引 90 / 100，越高越有火花" })).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "信任 65 / 100，越高越放心" })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "重新挑战" }));
+    fireEvent.click(screen.getByRole("button", { name: "再玩一次" }));
     expect(screen.getByLabelText("当前阶段：初识，第 1 题，共 10 题")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "吸引：有些兴趣，越高越有火花" })).toHaveStyle({ "--meter-scale": "0.25" });
     expect(screen.getByRole("img", { name: "信任：开始相信，越高越放心" })).toHaveStyle({ "--meter-scale": "0.25" });
@@ -70,15 +70,15 @@ describe("Love with MBTI primary flow", () => {
     fireEvent.click(within(screen.getByRole("group")).getAllByRole("button")[2]);
     fireEvent.click(screen.getByRole("button", { name: "查看结局" }));
 
-    expect(screen.getByText("ENTP · 第 2 题后结束")).toBeInTheDocument();
+    expect(screen.getByText("ENTP · 停在第 2 题")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("没有第二次约会");
     expect(screen.queryByText("继续下一题")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "重新挑战" }));
+    fireEvent.click(screen.getByRole("button", { name: "再玩一次" }));
     expect(screen.getByLabelText("当前阶段：初识，第 1 题，共 10 题")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /先打个电话问问/ }));
     fireEvent.click(screen.getByRole("button", { name: "继续下一题" }));
     expect(screen.getByLabelText("当前阶段：初识，第 2 题，共 10 题")).toBeInTheDocument();
-    fireEvent.click(screen.getAllByRole("button", { name: "返回类型选择" })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: "换个人聊聊" })[0]);
     expect(screen.getByRole("heading", { name: "你想先认识哪一种人？" })).toBeInTheDocument();
     await startGame("INTP");
     expect(screen.getByText(/如果今天的记忆可以剪掉十分钟/)).toBeInTheDocument();
@@ -267,7 +267,7 @@ describe("Love with MBTI primary flow", () => {
   it("returns to the type selector from the question screen", async () => {
     render(<App />);
     await startGame("ENTP");
-    fireEvent.click(screen.getByRole("button", { name: "返回类型选择" }));
+    fireEvent.click(screen.getByRole("button", { name: "换个人聊聊" }));
     expect(screen.getByRole("heading", { name: "你想先认识哪一种人？" })).toBeInTheDocument();
   });
 
@@ -275,7 +275,7 @@ describe("Love with MBTI primary flow", () => {
     render(<App />);
     await startGame("ENTP");
     fireEvent.click(screen.getByRole("button", { name: /先打个电话问问/ }));
-    fireEvent.click(screen.getByRole("button", { name: "返回类型选择" }));
+    fireEvent.click(screen.getByRole("button", { name: "换个人聊聊" }));
     await startGame("INTP");
 
     expect(screen.getByLabelText("当前阶段：初识，第 1 题，共 10 题")).toBeInTheDocument();

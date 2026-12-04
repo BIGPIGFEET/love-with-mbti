@@ -11,18 +11,17 @@ export function TypeSelectScreen({ onStart, loadingType, loadError }: {
       <AppHeader />
       <section className="select-intro">
         <h1>你想先认识哪一种人？</h1>
-        <p>不是标准答案，也不是心理诊断。你将面对十次具体的相处选择，看关系会走到哪里。</p>
+        <p>不用测性格，也没有标准答案。挑一个想认识的人，在十次相处里做决定，看你们最后会变成什么关系。</p>
         {loadingType ? <p role="status">正在加载 {loadingType} 的故事……</p> : null}
         {loadError ? <p role="alert">{loadError}</p> : null}
       </section>
 
-      <section className="available-types" aria-label="已开放类型">
+      <section className="available-types" aria-label="可选人格类型">
         {AVAILABLE_MBTI_TYPES.map((type) => {
           const titleId = `${type.toLowerCase()}-title`;
           return (
             <article className="featured-type" aria-labelledby={titleId} key={type}>
               <div>
-                <span className="availability">已开放类型</span>
                 <h2 id={titleId}>{type}</h2>
                 <p>{TYPE_DESCRIPTIONS[type]}</p>
               </div>
@@ -34,7 +33,7 @@ export function TypeSelectScreen({ onStart, loadingType, loadError }: {
         })}
       </section>
 
-      <p className="disclaimer">角色是娱乐化的网络刻板印象集合体，不代表现实中的所有人格类型。</p>
+      <p className="disclaimer">这里的人物来自大家聊 MBTI 时常提起的梗和印象，纯属娱乐，别往现实里硬套。</p>
     </main>
   );
 }

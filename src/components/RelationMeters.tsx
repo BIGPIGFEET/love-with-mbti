@@ -18,8 +18,8 @@ function fuzzyState(key: RelationKey, value: number): string {
   }
 
   const labels: Record<Exclude<RelationKey, "conflict">, string[]> = {
-    attraction: ["兴趣寥寥", "有些兴趣", "明显靠近", "很被吸引", "几乎心动"],
-    trust: ["仍有戒心", "开始相信", "逐渐放心", "相当信任", "完全托付"],
+    attraction: ["还没来电", "有些兴趣", "明显靠近", "很被吸引", "藏不住心动"],
+    trust: ["仍有戒心", "开始相信", "逐渐放心", "相当信任", "彻底放心"],
     comfort: ["很不自在", "稍有拘谨", "还算自在", "相处放松", "毫无防备"],
   };
   const index = value <= 20 ? 0 : value <= 40 ? 1 : value <= 60 ? 2 : value <= 80 ? 3 : 4;

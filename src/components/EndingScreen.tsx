@@ -57,10 +57,10 @@ export function EndingScreen({
 
   return (
     <main className="page-shell ending-page">
-      <AppHeader backLabel="返回类型选择" onBack={onBack} />
+      <AppHeader backLabel="换个人聊聊" onBack={onBack} />
 
       <article className="ending-sheet">
-        <p className="ending-progress">{mbtiType} · {completedQuestion === 10 ? "完成十题" : `第 ${completedQuestion} 题后结束`}</p>
+        <p className="ending-progress">{mbtiType} · {completedQuestion === 10 ? "走完十幕" : `停在第 ${completedQuestion} 题`}</p>
         <h1>{ending.title}</h1>
         {evaluation ? <span className="evaluation-stamp">{evaluation.title}</span> : null}
 
@@ -68,9 +68,9 @@ export function EndingScreen({
         <RelationMeters state={state} exact />
 
         <section className="ending-explanation">
-          <h2>这段关系为什么走到这里</h2>
+          <h2>为什么会走到这一步</h2>
           <p>{ending.reasonCopy}</p>
-          <h2>{evaluation ? "最终评价" : "关系结语"}</h2>
+          <h2>{evaluation ? "相处小结" : "关系小结"}</h2>
           <p>{evaluation?.copy ?? ending.stateSummary}</p>
         </section>
       </article>
@@ -78,20 +78,20 @@ export function EndingScreen({
       <div className="ending-actions">
         <button className="primary-button" type="button" onClick={onRestart}>
           <Icon name="restart" />
-          重新挑战
+          再玩一次
         </button>
         <button className="secondary-button" type="button" onClick={handleCopy}>
           <Icon name="copy" />
-          {copyStatus === "copied" ? "链接已复制" : "复制当前链接"}
+          {copyStatus === "copied" ? "链接已复制" : "复制链接分享"}
         </button>
-        {copyStatus === "error" ? <p className="copy-error">复制失败，请从浏览器地址栏复制。</p> : null}
+        {copyStatus === "error" ? <p className="copy-error">没复制成功，直接从浏览器地址栏复制吧。</p> : null}
         <button className="text-button" type="button" onClick={onBack}>
           <Icon name="arrow-left" />
-          返回类型选择
+          换个人聊聊
         </button>
       </div>
 
-      <p className="disclaimer">角色是娱乐化的网络刻板印象集合体，不代表现实中的所有 {mbtiType}。</p>
+      <p className="disclaimer">这里的 {mbtiType} 只是按网络常见印象写的虚构角色，纯属娱乐，不代表现实中的所有 {mbtiType}。</p>
     </main>
   );
 }

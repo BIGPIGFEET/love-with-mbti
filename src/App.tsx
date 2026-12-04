@@ -55,7 +55,7 @@ export default function App() {
       setContent(await loadContentPack(type));
       resetGame("question");
     } catch {
-      setLoadError("故事加载失败，请检查网络后重新选择类型。");
+      setLoadError("这段故事没加载出来，检查下网络再试一次吧。");
     } finally {
       setLoadingType(null);
     }

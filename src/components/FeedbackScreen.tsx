@@ -16,7 +16,7 @@ interface FeedbackScreenProps {
 export function FeedbackScreen({ question, option, state, willEnd, onContinue, onBack }: FeedbackScreenProps) {
   return (
     <main className="page-shell game-page feedback-page">
-      <AppHeader backLabel="返回类型选择" onBack={onBack} />
+      <AppHeader backLabel="换个人聊聊" onBack={onBack} />
       <StageProgress stage={question.stage} order={question.order} />
       <RelationMeters state={state} />
 

@@ -15,13 +15,13 @@ interface QuestionScreenProps {
 export function QuestionScreen({ question, mbtiType, state, onChoose, onBack }: QuestionScreenProps) {
   return (
     <main className="page-shell game-page">
-      <AppHeader backLabel="返回类型选择" onBack={onBack} />
+      <AppHeader backLabel="换个人聊聊" onBack={onBack} />
       <StageProgress stage={question.stage} order={question.order} />
       <RelationMeters state={state} />
 
       <section className="event-sheet" aria-labelledby="question-prompt">
         <div className="scene-strip">
-          <span className="sheet-label">关系事件</span>
+          <span className="sheet-label">这一幕</span>
           <p>{question.scene}</p>
         </div>
         <blockquote className="npc-quote">{question.npcQuote}</blockquote>
@@ -40,7 +40,7 @@ export function QuestionScreen({ question, mbtiType, state, onChoose, onBack }: 
         </fieldset>
       </section>
 
-      <p className="disclaimer">角色是娱乐化的网络刻板印象集合体，不代表现实中的所有 {mbtiType}。</p>
+      <p className="disclaimer">这里的 {mbtiType} 只是按网络常见印象写的虚构角色，纯属娱乐，不代表现实中的所有 {mbtiType}。</p>
     </main>
   );
 }
